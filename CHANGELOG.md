@@ -14,6 +14,23 @@ is stamped with it.
 Anyone who built against an older version should be able to read down to their
 version and see exactly what would have to change.
 
+## 0.23.1 – 2026-12-31
+
+**The greenhouse has its own repository.** It is now Maag Claude Agentic Greenhouse, at
+`v1proxy/maag-claude-agentic-greenhouse`, with only the greenhouse and its Home Assistant integration.
+Nothing on a built unit changes, and neither do the entity ids, the MQTT topics or the ESPHome node names.
+
+### Changed
+
+- The panel's header reads Maag / Greenhouse, and the devices' manufacturer label in Home Assistant is Maag.
+  The nodes' ESPHome project name is `maag.greenhouse`.
+- The links, the HACS address, the panel's screenshots and the wiring sheets carry the new name.
+- `VERSION`, the panel card's `CARD_VERSION` and its resource query are 0.23.1.
+
+### Note
+
+- Versions 0.9.0 to 0.23.0 changed nothing in the greenhouse, so they are not listed here.
+
 ## 0.8.0 – 2026-10-24
 
 **The interface and the controls: explained, pictured and packaged.** How the greenhouse is
