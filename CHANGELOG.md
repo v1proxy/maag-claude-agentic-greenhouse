@@ -14,6 +14,30 @@ is stamped with it.
 Anyone who built against an older version should be able to read down to their
 version and see exactly what would have to change.
 
+## 0.23.4 – 2026-12-31
+
+**Corrected pictures.** The renders now show the hardware they were missing. Documentation only: no
+part, dimension or pin changes, and nothing to do on a built unit.
+
+### Added
+
+- `docs/renders/base.jpg` and `docs/renders/feeder.jpg`: close-ups of the base bay and of the harvest
+  feeder. The feeder is also in the harvest guide.
+
+### Changed
+
+- All eight existing renders are made again with the dead-leaf tray, water tank, pump, electronics box,
+  drip lines, moisture probes, drains, harvest feeder, air intake and humidifier in place.
+- `VERSION`, the panel card's `CARD_VERSION` and its resource query are 0.23.4.
+
+### Fixed
+
+- Dark streaks on the side panels, which were a rendering error and not a part.
+
+### Note
+
+- The places of the tank, pump, electronics box, drip lines and probes are still a proposal.
+
 ## 0.23.3 – 2026-12-31
 
 **A labelled diagram of the whole greenhouse.** Documentation only: no part, dimension or pin changes,

@@ -23,6 +23,10 @@ the base bay that slides out of the bottom-left door. Leaves and veggies go
 tier B, built after the side feeders of a bird cage: the arm fills it from the
 inside, you empty it from the outside, and the doors stay shut.
 
+<a href="../../docs/renders/feeder.jpg"><img src="../../docs/renders/feeder.jpg" width="420" alt="The harvest feeder on the right panel with its lid open: leaves in one tray, peppers and tomatoes in the other"></a>
+
+*The feeder on the right panel with its lid open: leaves in one tray, veggies in the other.*
+
 Read alongside the booklet `Maag_Harvest_Assembly_Instructions_RevB.pdf` (step
 numbers below are the booklet's). It starts from the finished enclosure
 (Enclosure Rev A, step 18).

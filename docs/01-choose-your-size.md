@@ -2,10 +2,10 @@
 
 The only input to this design is the space you have. Everything else is derived.
 
-[![The whole reference build from the front with its doors off: three planted shelves over an empty base bay](renders/front.jpg)](renders/front.jpg)
+[![The whole reference build from the front with its doors off: three planted shelves over a base bay with the dead-leaf tray, water tank, pump and electronics box, the harvest feeder on the right side and the humidifier beside it](renders/front.jpg)](renders/front.jpg)
 
 *The reference `m` build: 1397 mm wide, 1829 mm tall, three tiers over the base bay. The
-doors are off so the shelves can be seen.*
+doors are off so the shelves can be seen. The places of the tank, pump and electronics box are a proposal.*
 
 ## Measure three numbers
 
