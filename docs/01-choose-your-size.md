@@ -2,6 +2,11 @@
 
 The only input to this design is the space you have. Everything else is derived.
 
+[![The whole reference build from the front with its doors off: three planted shelves over an empty base bay](renders/front.jpg)](renders/front.jpg)
+
+*The reference `m` build: 1397 mm wide, 1829 mm tall, three tiers over the base bay. The
+doors are off so the shelves can be seen.*
+
 ## Measure three numbers
 
 Measure the **outside** envelope the frame may occupy, not the inside of the
@@ -37,6 +42,11 @@ manifold, electronics enclosure. Below about 180 mm it stops being workable.
 
 `tall_bottom_tier` hands the leftover height to tier A so it can take a bigger
 pot, which is what makes a pepper possible under a shelf of basil.
+
+[![The tall bottom tier: peppers and tomatoes in larger pots under the lamps](renders/tomatoes-peppers.jpg)](renders/tomatoes-peppers.jpg)
+
+*The tall bottom tier of the `m` build, with peppers and tomatoes in larger pots. The plants
+are illustrative.*
 
 ## What drives the modules
 

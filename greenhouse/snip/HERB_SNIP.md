@@ -32,6 +32,10 @@ the right way round.
 
 ## How it works
 
+<a href="../../docs/renders/arm.jpg"><img src="../../docs/renders/arm.jpg" width="420" alt="The Herb Snip on the arm, its jaws on a basil stem"></a>
+
+*On the arm, its jaws on a basil stem. The clear sleeve is an idea for keeping the mist off the arm; it is not in the BOM yet.*
+
 | | |
 |---|---|
 | Drive | TowerPro MG90S, 6 V from a Pololu D24V10F6 on the 12 V wrist line |

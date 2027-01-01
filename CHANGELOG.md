@@ -14,6 +14,29 @@ is stamped with it.
 Anyone who built against an older version should be able to read down to their
 version and see exactly what would have to change.
 
+## 0.23.2 – 2026-12-31
+
+**New pictures.** Eight renders of the reference `m` build, made from the design's own 3D model, placed
+where the documentation talks about what they show. Documentation only: no part, dimension or pin
+changes, and nothing to do on a built unit.
+
+### Added
+
+- `docs/renders/`: the eight pictures and a page that shows them all and says what in them is illustrative.
+- The mast and the carriage in `docs/08-gantry.md` and the gantry guide, the arm in `docs/08-arm.md` and
+  the Herb Snip guide, the whole build in chapters 1 and 3, the tall bottom tier in chapter 1, and the
+  mast, carriage, arm and herb shelf in the README.
+
+### Changed
+
+- The README opens with the shelves and the arm. The booklets keep their own cover.
+- `VERSION`, the panel card's `CARD_VERSION` and its resource query are 0.23.2.
+
+### Note
+
+- The arm wears a clear sleeve against the mist in these pictures. It is an idea, not a part: it is not
+  in the BOM.
+
 ## 0.23.1 – 2026-12-31
 
 **The greenhouse has its own repository.** It is now Maag Claude Agentic Greenhouse, at

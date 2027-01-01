@@ -78,6 +78,10 @@ the wheel screws are 30 mm low profile with 1.5 mm heads; the eccentrics are
 
 ## Carriages (steps 1 to 5)
 
+<a href="../../docs/renders/carriage.jpg"><img src="../../docs/renders/carriage.jpg" width="420" alt="The finished Z carriage on the mast, in the corridor behind the shelves, carrying the arm"></a>
+
+*Where this ends up: the Z carriage on the mast, carrying the arm.*
+
 1. Fixed wheels on one edge of the XL plate (outer two 5.1 holes), eccentrics
    on the other (outer two 7.2 holes). On the X carriage the fixed edge goes UP.
 2. Fixed wheels: M5 × 30 low profile in the counterbore, plate, 6 mm spacer,
@@ -123,6 +127,10 @@ the wheel screws are 30 mm low profile with 1.5 mm heads; the eccentrics are
     E-stop, power-cut, limit and backlash tests.
 
 ## Into the cabinet (steps 21 to 27)
+
+<a href="../../docs/renders/mast.jpg"><img src="../../docs/renders/mast.jpg" width="420" alt="The mast hanging in the cabinet, seen from behind with the back panel off"></a>
+
+*The mast in place after step 26, seen from behind with the back panel off.*
 
 21. The cabinet: 1397 × 559 × 1829.
 22. Why it is 559 deep.

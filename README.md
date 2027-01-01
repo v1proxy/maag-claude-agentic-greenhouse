@@ -6,13 +6,14 @@ An indoor greenhouse that an AI agent tends, written down so anyone can build
 one. It scales from a 600 mm closet bay to a 3 m room wall: build the size your
 space allows, with only the modules you want.
 
-![design version](https://img.shields.io/badge/design-0.23.1-1d4ed8)
+![design version](https://img.shields.io/badge/design-0.23.2-1d4ed8)
 [![license](https://img.shields.io/badge/license-MIT-5b6770)](LICENSE)
 
-[![Maag, the reference m build, rendered from the design's own 3D model](docs/booklets/cover.jpg)](docs/booklets/README.md)
+[![Two shelves of Maag: lettuce and herbs above, and below them the robot arm reaching over peppers, tomatoes and basil](docs/renders/shelf.jpg)](docs/renders/README.md)
 
-*The reference `m` build, rendered from the design's own 3D model: the cover of every
-assembly booklet. [Page through the booklets](#assembly-booklets).*
+*The reference `m` build with its doors off, rendered from the design's own 3D model: the
+arm cutting basil on the middle shelf. [See all eight renders](docs/renders/README.md), or
+[page through the assembly booklets](#assembly-booklets).*
 
 ---
 
@@ -66,6 +67,10 @@ arm looks at individual plants. An agent on a Jetson reads all of it, proposes a
 tending strategy, and acts inside limits it cannot talk its way out of.
 
 And then, deliberately, the agent is given almost no authority.
+
+[![The middle shelf seen from its end: pots of herbs, a pepper and a tomato under the lamps, with the arm at the far end](docs/renders/herbs.jpg)](docs/renders/README.md)
+
+*The middle shelf, seen from its left end. The plants are illustrative.*
 
 ---
 
@@ -199,6 +204,13 @@ The smallest build is a few hundred dollars of sensing, light and water in a
 closet, with no robot anywhere near it. The largest is 110 plants on a room wall
 with an arm on a 2.5 m rail. Both run the same firmware and the same interlocks.
 
+The robot, from the back of the cabinet to the plant:
+
+| the mast | the carriage | the arm |
+|---|---|---|
+| [![The mast, seen from behind with the back panel off](docs/renders/mast.jpg)](docs/08-gantry.md) | [![The Z carriage on the mast, in the corridor behind the shelves](docs/renders/carriage.jpg)](docs/08-gantry.md) | [![The arm holding a basil stem in the Herb Snip](docs/renders/arm.jpg)](docs/08-arm.md) |
+| Hangs from the X carriage and travels along the cabinet, behind the shelves. | Rides up and down the mast on its wheels and carries the arm. | Reaches forward over the pots, cuts a stem and holds what it cut. |
+
 ### One counterintuitive result
 
 A **deeper** cabinet makes the robot's job **harder**. The gantry corridor sits
@@ -233,6 +245,7 @@ design/
 docs/                the build guide, in order
   booklets/          every booklet page as an image, generated from the PDFs
   interface/         the panel's screenshots and the control system diagram, generated
+  renders/           eight pictures of the reference build, rendered from the 3D model
 dist/                the panel card where HACS looks for it, copied by greenhouse/ha/make_bundle.py
 greenhouse/
   esphome/           node firmware: tier nodes + utility node

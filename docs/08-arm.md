@@ -4,6 +4,11 @@
 generators are driven by the solver. The Jetson bring-up below is complete and
 tested on the reference build.*
 
+[![The arm on the middle shelf, holding a basil stem in the Herb Snip's jaws, with the depth camera beneath the tool](renders/arm.jpg)](renders/arm.jpg)
+
+*The myCobot 280 with the Herb Snip closed on a basil stem; the dark block under the tool is
+the D405 depth camera. The clear sleeve is an idea for keeping the mist off the arm; it is not in the BOM yet.*
+
 ## The tool: Herb Snip
 
 The arm carries one printed tool, the Herb Snip: a servo-driven blade that cuts a stem and

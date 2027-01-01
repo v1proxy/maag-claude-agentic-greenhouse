@@ -6,7 +6,7 @@ Renders every page of every assembly booklet from its PDF and writes:
   docs/booklets/<slug>/tNN.jpg    each page as a thumbnail, 400 px wide
   docs/booklets/<slug>.md         the booklet page by page, with a contents line
   docs/booklets/README.md         every page of every booklet, in build order
-  docs/booklets/cover.jpg         the shared cover render, for the README
+  docs/booklets/cover.jpg         the booklets' shared cover render
   docs/booklets/pages.json        each PDF's hash and page titles (a page is only
                                   re-rendered when its PDF changed)
 
