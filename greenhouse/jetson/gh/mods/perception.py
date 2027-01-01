@@ -17,9 +17,35 @@ from ..bus import loads
 from ..module import Module
 
 NEAR_M, FAR_M = 0.07, 0.45          # the D405's working band on this rig
-MIN_BLOB_PX = 300                   # at 640 px wide; smaller blobs are noise
+MIN_BLOB_PX = 300                   # at 640 px wide; a plant needs one blob this big
+MIN_LEAF_PX = 120                   # once there is a plant, its smaller leaves count too
 MERGE_MM = 18                       # candidates closer than this are one candidate
 MAX_CANDIDATES = 8
+CAST_MAX = 0.55                     # white things this strongly tinted: leaf colours cannot be trusted
+DIM_MAX = 65                        # brightest tenth within reach darker than this (0 to 255): too dark
+
+
+def light_problem(color, valid):
+    """None, or why this picture's colours cannot be trusted. The brightest tenth of the
+    picture (pot, tray, wall) stands in for white."""
+    lum = color.max(axis=2)
+    if valid.any() and np.percentile(lum[valid], 90) < DIM_MAX:
+        return T.BAD_LIGHT[1]
+    white = np.median(color[lum >= np.percentile(lum, 90)].astype(np.float32), axis=0)
+    blue, green, red = (float(x) for x in white)
+    return T.BAD_LIGHT[0] if red > green and 1 - blue / max(red, 1.0) > CAST_MAX else None
+
+
+def green_mask(hue, sat, val, valid):
+    """Leaf green. Dull or dark green (shade, stripes, glare) counts only where it touches
+    clear green, so the forgiving limits cannot invent a plant on their own."""
+    clear = (hue >= 35) & (hue <= 90) & (sat > 60) & (val > 40) & valid
+    dull = ((hue >= 32) & (hue <= 95) & (sat > 30) & (val > 25) & valid) | clear
+    joined = cv2.morphologyEx(dull.astype(np.uint8), cv2.MORPH_CLOSE, np.ones((5, 5), np.uint8)) & valid
+    n, labels = cv2.connectedComponents(joined.astype(np.uint8), connectivity=8)
+    seeds = np.bincount(labels[clear], minlength=n)
+    seeds[0] = 0
+    return (seeds >= MIN_LEAF_PX // 4)[labels]
 
 
 def analyse(color, depth, intr):
@@ -33,11 +59,13 @@ def analyse(color, depth, intr):
     valid = (depth > NEAR_M) & (depth < FAR_M)
     hsv = cv2.cvtColor(color, cv2.COLOR_BGR2HSV)
     hue, sat, val = hsv[..., 0], hsv[..., 1], hsv[..., 2]
-    green = (hue >= 35) & (hue <= 90) & (sat > 60) & (val > 40) & valid
-    yellow = (hue >= 20) & (hue < 35) & (sat > 90) & (val > 110) & valid   # soil is duller and darker
+    green = green_mask(hue, sat, val, valid)
+    yellow = (hue >= 20) & (hue < 35) & (sat > 90) & (val > 110) & valid & ~green   # soil is duller and darker
     plant = cv2.morphologyEx((green | yellow).astype(np.uint8), cv2.MORPH_OPEN, np.ones((3, 3), np.uint8))
     n, labels, stats, cents = cv2.connectedComponentsWithStats(plant, 8)
-    keep = [i for i in range(1, n) if stats[i, cv2.CC_STAT_AREA] >= MIN_BLOB_PX]
+    areas = stats[1:, cv2.CC_STAT_AREA]
+    least = MIN_LEAF_PX if (areas >= MIN_BLOB_PX).any() else MIN_BLOB_PX
+    keep = [i for i, area in enumerate(areas, 1) if area >= least]
     mask = np.isin(labels, keep)
     obs = {"valid_depth_fraction": round(float(valid.mean()), 3), "plant_pixels": int(mask.sum()),
            "height_mm": None, "width_mm": None, "canopy_area_cm2": None, "greenness": None,
@@ -45,6 +73,11 @@ def analyse(color, depth, intr):
     annotated = color.copy()
     if obs["valid_depth_fraction"] < 0.02:
         obs["quality"].append("no usable depth: plant out of the 7 to 45 cm band, or lens blocked")
+    else:
+        bad = light_problem(color, valid)
+        if bad:                                            # a guess here could point at the pot
+            obs.update(plant_pixels=0, quality=[bad])
+            return obs, annotated
     if not keep:
         obs["quality"].append("no plant found")
         return obs, annotated

@@ -52,3 +52,7 @@ def observation(position): return f"{ROOT}/observation/{position}"
 def vision(position): return f"{ROOT}/vision/{position}"              # overview camera, per pot
 PROPOSALS = f"{ROOT}/safety/proposals"                        # retained JSON list for the interface
 HA_STATE = f"{ROOT}/ha"                                       # Home Assistant mqtt_statestream base
+
+
+# perception writes one of these in an observation's "quality" when it refuses a picture
+BAD_LIGHT = ("light too coloured to read the leaves: use white light", "too dark to read the leaves: add light")

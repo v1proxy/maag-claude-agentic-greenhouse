@@ -5,6 +5,8 @@ import time
 import unittest
 from unittest import mock
 
+import numpy as np
+
 from rig import Rig, T
 from gh.mods.arm import Arm
 from gh.mods.climate import Climate
@@ -180,6 +182,34 @@ class TestMotionAndPerception(Robot):
         self.assertGreater(obs["yellow_fraction"], 0.03)
         empty, _ = analyse(*make_scene(empty=True))
         self.assertEqual((empty["candidates"], empty["quality"]), ([], ["no plant found"]))
+
+    def striped(self, light=(1.0, 1.0, 1.0), level=1.0):
+        """A dark, pale-striped leaf over a white pot, under a light of this tint (blue, green, red)."""
+        color = np.full((480, 640, 3), 30, np.uint8)
+        depth = np.zeros((480, 640), np.float32)
+        color[330:470, 200:440], depth[330:470, 200:440] = (235, 235, 235), 0.30
+        color[120:320, 270:370], depth[120:320, 270:370] = (40, 50, 41), 0.28
+        for y in range(120, 320, 12):
+            color[y:y + 4, 270:370] = (75, 125, 60)
+        color = np.clip(color * np.array(light) * level, 0, 255).astype(np.uint8)
+        return color, depth, make_scene()[2]
+
+    def test_dark_striped_leaf_is_measured_whole(self):
+        color, depth, intr = self.striped()
+        obs, _ = analyse(color, depth, intr)
+        whole = 200 * 0.28 / intr["fy"] * 1000
+        self.assertAlmostEqual(obs["height_mm"], whole, delta=whole * 0.1)
+        self.assertGreater(obs["plant_pixels"], 200 * 100 * 0.9)
+
+    def test_dull_green_alone_is_not_a_plant(self):
+        color, depth, intr = self.striped()
+        color[120:320, 270:370] = (40, 50, 41)
+        self.assertEqual(analyse(color, depth, intr)[0]["quality"], ["no plant found"])
+
+    def test_bad_light_is_refused_not_guessed(self):
+        for kw, why in (({"light": (0.25, 0.6, 1.0)}, T.BAD_LIGHT[0]), ({"level": 0.2}, T.BAD_LIGHT[1])):
+            obs, _ = analyse(*self.striped(**kw))
+            self.assertEqual((obs["quality"], obs["candidates"], obs["height_mm"]), ([why], [], None))
 
     def test_soil_is_not_counted_as_plant(self):
         obs, _ = analyse(*make_scene(empty=True))
@@ -392,6 +422,17 @@ class TestTender(Robot):
         r = self.run_plant(OSError("down"), stage=1)
         self.assertEqual(r.bus.get(T.plant("A01"))["stage"], 1)
         self.assertEqual(r.bus.get(TENDER_OUT)["result"], "skipped")
+
+    def test_bad_light_is_skipped_and_the_plant_keeps_its_status(self):
+        r = self.run_plant(dict(self.BASE))
+        before = r.bus.get(T.plant("A01"))["status"]
+        asked = sum(t == T.cmd("llm") for t, _ in r.bus.sent)
+        r.bus.publish(T.observation("A01"), {"position": "A01", "candidates": [], "quality": [T.BAD_LIGHT[0]], "annotated": ""})
+        r.run(5, step=1)
+        out = r.bus.get(TENDER_OUT)
+        self.assertEqual((out["result"], out["note"]), ("skipped", T.BAD_LIGHT[0]))
+        self.assertEqual(r.bus.get(T.plant("A01"))["status"], before)
+        self.assertEqual(sum(t == T.cmd("llm") for t, _ in r.bus.sent), asked)
 
 
 if __name__ == "__main__":

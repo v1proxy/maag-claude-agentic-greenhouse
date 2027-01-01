@@ -58,6 +58,10 @@ class Tender(Module):
             if not plant.get("type_confirmed") or plant.get("status") == "dead":
                 self._log(obs["position"], "skipped", "no confirmed living plant at this position")
                 continue
+            light = next((q for q in obs.get("quality", []) if q in T.BAD_LIGHT), None)
+            if light:                                      # says nothing about the plant: ask nobody
+                self._log(obs["position"], "skipped", light)
+                continue
             if not obs.get("candidates") and "no plant found" in obs.get("quality", []):
                 self._mark(obs["position"], "attention")
                 self._log(obs["position"], "attention", "the camera found no plant here")

@@ -14,6 +14,35 @@ is stamped with it.
 Anyone who built against an older version should be able to read down to their
 version and see exactly what would have to change.
 
+## 0.23.6 – 2027-01-01
+
+**Leaves are measured whole, and bad light is refused.** Found by pointing the real D405 at a real plant:
+a calathea, with dark green, pale-striped leaves. Nothing on a built unit changes.
+
+### Fixed
+
+- Perception matched only the clearest green, so it saw slivers of a dark or striped leaf. Dull green now
+  counts where it touches clear green, and small leaves count once there is a plant. On the four test
+  close-ups the matched area is about four times larger, and the plant's height reads 241 to 287 mm
+  instead of 102 to 111 mm.
+- Under a warm, orange lamp, perception marked the white pot as a yellow leaf. A picture whose light is too
+  coloured or too dark is now refused, with the reason in the observation's `quality`, and no candidates.
+
+### Changed
+
+- The plant tender skips a refused picture: it does not ask the model, and the plant keeps its status.
+- `VERSION`, the panel card's `CARD_VERSION` and its resource query are 0.23.6.
+
+### Checked
+
+- On a Jetson Orin Nano Super, run as plain processes: 159 of 159 unit tests and 22 of 22 checks in
+  `tools_stack_check.py`.
+- The limit for too dark was set on artificially darkened pictures only.
+
+### Open
+
+- Purple leaf undersides and brown, dry leaves are still not matched. Herbs have not been tested yet.
+
 ## 0.23.5 – 2026-12-31
 
 **The depth camera can be switched while it is in use.** Found on the Jetson, running the simulated stack
