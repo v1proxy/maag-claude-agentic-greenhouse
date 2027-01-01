@@ -3,6 +3,7 @@ all in simulation with a scripted stand-in for the language model."""
 import json
 import time
 import unittest
+from unittest import mock
 
 from rig import Rig, T
 from gh.mods.arm import Arm
@@ -133,8 +134,9 @@ class TestMotionAndPerception(Robot):
     def test_camera_backend_switches_without_a_restart(self):
         r = Rig()
         r.ms["d405"].config["backend"] = "realsense"
-        cam = r.add(D405, "d405")
-        self.assertEqual(cam.state, "fault")            # no RealSense SDK on the test machine
+        with mock.patch("gh.mods.d405.RealSense", side_effect=RuntimeError("no camera")):   # also on a machine that has one
+            cam = r.add(D405, "d405")
+        self.assertEqual(cam.state, "fault")
         r.bus.publish(T.config_set("d405"), {"backend": "sim"})
         self.assertEqual(cam.state, "stub")
         self.assertEqual(r.state("d405"), "stub")       # shown as simulated, though the manifest is not a stub

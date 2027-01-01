@@ -4,6 +4,7 @@ One capture = one colour frame and one depth frame aligned to it, saved under th
 folder, announced on greenhouse/capture/<position>, and published as the plant's latest
 photo. Backend "realsense" uses the real camera; "sim" generates a synthetic plant."""
 import json
+import threading
 import time
 
 import cv2
@@ -78,6 +79,7 @@ class Sim:
 class D405(Module):
     def setup(self):
         self.cam, self.pending = None, []
+        self.cam_lock = threading.RLock()                 # config arrives on the MQTT thread, captures run in loop()
         self._open()
 
     def _open(self):
@@ -92,13 +94,18 @@ class D405(Module):
 
     def on_config(self):
         if hasattr(self, "backend") and self.config["backend"] != self.backend:
-            self._open()              # switch backend without a restart, e.g. to sim while unplugged
+            with self.cam_lock:       # never close the camera under a grab in progress
+                self._open()          # switch backend without a restart, e.g. to sim while unplugged
 
     def on_cmd(self, data):
         if data.get("op") == "capture" and isinstance(data.get("position"), str):
             self.pending.append(data)
 
     def loop(self):
+        with self.cam_lock:
+            self._loop()
+
+    def _loop(self):
         while self.pending and self.cam:
             self.capture(self.pending.pop(0))
         period = self.config["live_period_s"]

@@ -14,6 +14,27 @@ is stamped with it.
 Anyone who built against an older version should be able to read down to their
 version and see exactly what would have to change.
 
+## 0.23.5 – 2026-12-31
+
+**The depth camera can be switched while it is in use.** Found on the Jetson, running the simulated stack
+with a real D405 connected. Nothing on a built unit changes.
+
+### Fixed
+
+- Changing the depth camera's `backend` at run time could close the camera while a live picture was being
+  read, and the module then stayed in fault. The switch now waits for the picture to finish.
+- The unit test for that switch assumed a machine with no RealSense, so it failed on a Jetson with the
+  camera plugged in. It now passes with or without one.
+
+### Changed
+
+- `VERSION`, the panel card's `CARD_VERSION` and its resource query are 0.23.5.
+
+### Checked
+
+- On a Jetson Orin Nano Super: 155 of 155 unit tests, and 22 of 22 checks in `tools_stack_check.py`,
+  run as plain processes and not as containers.
+
 ## 0.23.4 – 2026-12-31
 
 **Corrected pictures.** The renders now show the hardware they were missing. Documentation only: no
