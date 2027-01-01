@@ -12,7 +12,6 @@ on its own.
 | `drawings/` `sendcutsend/` `model/` | **hardware** | Frame, sheet metal and wiring, every file a generator rather than a drawing. The 3D model the drawings are rendered from. |
 | `frame/` `gantry/` `enclosure/` `harvest/` | **assembly** | One model and one Maag assembly booklet each: the cabinet, the gantry, the panels and doors, and where the harvest goes (the dead-leaf tray and the side feeder). Cut files and prints come from the same models. |
 | `build_bom_*.py` `opex_model.py` | **cost** | Bill of materials, one generator per revision, and the daily running-cost model. |
-| `pfsense/` | **network** | The Jetson's place on the IoT VLAN. |
 
 Start with [`COMMISSIONING.md`](COMMISSIONING.md) when you have hardware in
 front of you, and with [`../docs/`](../docs/) when you are still deciding what

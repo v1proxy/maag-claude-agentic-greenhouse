@@ -8,7 +8,6 @@ Mechanical build and wiring are in the Maag Design Basis; this covers the softwa
 
 1. pfSense, Services, DHCP Server, IOT: static mappings for the Jetson (192.168.10.20,
    hostname REDGrow), the four ESPHome nodes (.21 to .24) and the arm's Raspberry Pi (.25).
-   See `pfsense/jetson-network-plan.md`.
 2. Home Assistant, Mosquitto add-on: create the users `gh_core` and `gh_module`
    (`ha/mosquitto-setup.md`).
 3. Install the access list (`jetson/mosquitto-acl.sample`) in the add-on's customize folder.
