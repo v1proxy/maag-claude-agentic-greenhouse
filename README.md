@@ -6,7 +6,7 @@ An indoor greenhouse that an AI agent tends, written down so anyone can build
 one. It scales from a 600 mm closet bay to a 3 m room wall: build the size your
 space allows, with only the modules you want.
 
-![design version](https://img.shields.io/badge/design-0.23.2-1d4ed8)
+![design version](https://img.shields.io/badge/design-0.23.3-1d4ed8)
 [![license](https://img.shields.io/badge/license-MIT-5b6770)](LICENSE)
 
 [![Two shelves of Maag: lettuce and herbs above, and below them the robot arm reaching over peppers, tomatoes and basil](docs/renders/shelf.jpg)](docs/renders/README.md)
@@ -68,9 +68,13 @@ tending strategy, and acts inside limits it cannot talk its way out of.
 
 And then, deliberately, the agent is given almost no authority.
 
-[![The middle shelf seen from its end: pots of herbs, a pepper and a tomato under the lamps, with the arm at the far end](docs/renders/herbs.jpg)](docs/renders/README.md)
+<picture>
+  <source media="(prefers-color-scheme: dark)" srcset="docs/maag-diagram-dark.png">
+  <img src="docs/maag-diagram-light.png" alt="Labelled diagram of the whole greenhouse, drawn see-through: three planted tiers with grow lights, drip lines and moisture probes, the robot arm on its rail and mast, the harvest feeder on the side, and the dead-leaf tray, water tank, pump and electronics in the base">
+</picture>
 
-*The middle shelf, seen from its left end. The plants are illustrative.*
+*The whole build and its parts. The plants are illustrative, and the places of the tank, pump,
+electronics box, drip lines and probes are a proposal, not yet a design decision.*
 
 ---
 

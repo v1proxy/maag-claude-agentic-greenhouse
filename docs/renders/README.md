@@ -42,7 +42,7 @@ The clear sleeve is an idea for keeping the mist off the arm; it is not in the B
 
 [![The middle shelf, from its left end](herbs.jpg)](herbs.jpg)
 
-*Used in [the front page](../../README.md).*
+*Shown only here.*
 
 ## The whole build from behind, with the back panel off
 

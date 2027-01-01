@@ -14,6 +14,27 @@ is stamped with it.
 Anyone who built against an older version should be able to read down to their
 version and see exactly what would have to change.
 
+## 0.23.3 – 2026-12-31
+
+**A labelled diagram of the whole greenhouse.** Documentation only: no part, dimension or pin changes,
+and nothing to do on a built unit.
+
+### Added
+
+- `docs/maag-diagram-light.png` and `docs/maag-diagram-dark.png`: the whole build drawn see-through, with
+  its parts named, on a transparent background. GitHub shows the one that matches the reader's theme.
+
+### Changed
+
+- The README shows the diagram under "What it does", in place of the herb shelf picture, which stays in
+  `docs/renders/`.
+- `VERSION`, the panel card's `CARD_VERSION` and its resource query are 0.23.3.
+
+### Note
+
+- The design does not fix a place for the water tank, pump, electronics box, drip lines or moisture
+  probes yet. Where the diagram puts them is a proposal.
+
 ## 0.23.2 – 2026-12-31
 
 **New pictures.** Eight renders of the reference `m` build, made from the design's own 3D model, placed
